@@ -1,0 +1,32 @@
+# Construit la version Mac (Apple Silicon et Intel) sur des Mac de GitHub.
+# Onglet Actions > « Version Mac » > Run workflow. Les .dmg sont dans le résumé du run (section Artifacts).
+name: Version Mac
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest      # Apple Silicon (arm64)
+          - runner: macos-15-intel    # Intel (x86_64)
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construire (tests compris)
+        run: sh scripts/build_mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grimoire-mac-${{ runner.arch }}
+          path: dist/*.dmg
+          if-no-files-found: error

@@ -35,7 +35,8 @@ BOOK_DRAW_SIZE = 62
 
 
 def user_cache_dir() -> Path:
-    base = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".cache"))
+    from bworkgrimoire.icon_cache import user_base_dir
+    base = user_base_dir()
     folder = base / "Grimoire"
     folder.mkdir(parents=True, exist_ok=True)
     return folder
@@ -84,6 +85,7 @@ class GrimoireWindow(QWidget):
 
     def __init__(self, page_path: Path, parent: QWidget | None = None) -> None:
         super().__init__(parent, OVERLAY_FLAGS)
+        self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow, True)  # Mac : reste visible quand on clique dans le jeu
         self.setWindowTitle("Grimoire")
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setMinimumSize(MIN_SIZE)
@@ -137,6 +139,7 @@ class BookWidget(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent, OVERLAY_FLAGS)
+        self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow, True)  # Mac : reste visible quand on clique dans le jeu
         self.setWindowTitle("Grimoire")
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setFixedSize(BOOK_WIDGET_SIZE, BOOK_WIDGET_SIZE)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 import httpx
@@ -10,9 +11,16 @@ from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal
 from PySide6.QtGui import QPixmap
 
 
+def user_base_dir() -> Path:
+    """Dossier de cache de l'utilisateur : %LOCALAPPDATA% sous Windows, ~/Library/Caches sur Mac, ~/.cache sinon."""
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Caches"
+    return Path(os.environ.get("LOCALAPPDATA", Path.home() / ".cache"))
+
+
 def default_cache_dir() -> Path:
-    """Retourne le dossier de cache utilisateur sous Windows (%LOCALAPPDATA%)."""
-    base = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".cache"))
+    """Retourne le dossier de cache des icônes."""
+    base = user_base_dir()
     cache_dir = base / "BworkGrimoire" / "icons"
     cache_dir.mkdir(parents=True, exist_ok=True)
     return cache_dir
