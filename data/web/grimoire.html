@@ -230,6 +230,12 @@ html.embed .titlebar,html.embed .titlebar .book-btn{cursor:default}
 html.qt,html.qt body{background:transparent;padding:0;overflow:hidden}
 html.qt .win{left:0 !important;top:0 !important;width:100vw !important;height:100vh !important;box-shadow:none}
 html.qt .widget{display:none !important}
+/* Fenêtre basse (launcher Bworkshop ?embed=1, appli de bureau) : tout le grimoire défile,
+   au lieu d'écraser la liste des sorts sous la grille des classes et les filtres */
+@media (max-height:640px){
+  html.embed .win,html.qt .win{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(236,220,190,.16) transparent}
+  html.embed .list,html.qt .list{flex:none;overflow:visible}
+}
 .titlebar{cursor:move;touch-action:none}
 .titlebar .book-btn{cursor:pointer}
 body.moving{user-select:none}
